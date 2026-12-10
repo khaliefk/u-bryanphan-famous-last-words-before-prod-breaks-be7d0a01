@@ -1,9 +1,9 @@
 """Famous Last Words Before Prod Breaks.
 
-Writes one line, the thing an AI coding agent says in the instant
-before it breaks production, to /output/entry.txt (fallback
-./entry.txt). Deterministic: the same line every run, no network,
-no input files, standard library only.
+Entry untuk bounty make.fun: satu baris terakhir yang diucapkan
+agen coding sesaat sebelum production rusak. Program menulis
+baris itu ke /output/entry.txt, atau ./entry.txt kalau folder
+output tidak bisa dibuat. Hasilnya selalu sama di setiap run.
 """
 
 import os
@@ -17,17 +17,31 @@ OUTPUT_PATH = "/output/entry.txt"
 FALLBACK_PATH = "./entry.txt"
 
 
-def main() -> int:
-    assert 1 <= len(LINE) <= 140, f"entry is {len(LINE)} chars, must be 1-140"
-    assert "\n" not in LINE and "\r" not in LINE, "entry must be a single line"
-    assert LINE.strip(), "entry must not be only whitespace"
+def check_line(text: str) -> None:
+    if not 1 <= len(text) <= 140:
+        raise ValueError(f"entry harus 1-140 karakter, dapat {len(text)}")
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry harus satu baris")
+    if not text.strip():
+        raise ValueError("entry tidak boleh kosong")
+
+
+def pick_path() -> str:
     try:
         os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-        path = OUTPUT_PATH
+        return OUTPUT_PATH
     except OSError:
-        path = FALLBACK_PATH
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
+        return FALLBACK_PATH
+
+
+def write_entry(path: str) -> None:
+    with open(path, "w", encoding="utf-8", newline="\n") as out:
+        out.write(LINE + "\n")
+
+
+def main() -> int:
+    check_line(LINE)
+    write_entry(pick_path())
     return 0
 
 

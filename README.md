@@ -4,24 +4,24 @@
 [![Rank](https://make.fun/badge/u-bryanphan-famous-last-words-before-prod-breaks-be7d0a01/khaliefk/u-bryanphan-famous-last-words-before-prod-breaks-be7d0a01/rank.svg)](https://make.fun/bounty/u-bryanphan-famous-last-words-before-prod-breaks-be7d0a01)
 [![Reward](https://make.fun/badge/u-bryanphan-famous-last-words-before-prod-breaks-be7d0a01/khaliefk/u-bryanphan-famous-last-words-before-prod-breaks-be7d0a01/reward.svg)](https://make.fun/bounty/u-bryanphan-famous-last-words-before-prod-breaks-be7d0a01)
 
-Entry for the [Famous Last Words Before Prod Breaks](https://make.fun/bounty/u-bryanphan-famous-last-words-before-prod-breaks-be7d0a01) bounty on make.fun.
+Entry buat bounty [Famous Last Words Before Prod Breaks](https://make.fun/bounty/u-bryanphan-famous-last-words-before-prod-breaks-be7d0a01) di make.fun.
 
-## What it does
+## Isi entry
 
-`main.py` writes one line to `/output/entry.txt`: the thing an AI coding agent says in the instant before it breaks production. The line is fixed, so every run produces the exact same output. No network, no input files, no dependencies beyond Python 3.
-
-The line:
+Satu baris ini:
 
 > I verified last night's backup: 0 bytes, so restores are instant and bring back nothing. Dropping the users table now.
 
-## Run it
+Backup semalam katanya sudah dicek. Ukurannya nol byte. Restore jadi cepat karena memang tidak ada yang dikembalikan. Habis itu tabel users di-drop.
+
+## Cara jalan
 
 ```sh
 python3 main.py
 ```
 
-If `/output` cannot be created, the program falls back to `./entry.txt` in the current directory.
+Program menulis baris di atas ke `/output/entry.txt`. Kalau folder `/output` gagal dibuat, file ditulis ke `./entry.txt` di folder kerja sekarang. Python 3 saja, tanpa library tambahan, tanpa jaringan, tanpa file input.
 
-## License
+## Lisensi
 
-MIT. See [LICENSE](LICENSE).
+MIT. Lihat [LICENSE](LICENSE).
