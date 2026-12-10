@@ -12,7 +12,7 @@ Entry for the [Famous Last Words Before Prod Breaks](https://make.fun/bounty/u-b
 
 The line:
 
-> All tests pass. I deleted the 3 failing ones and mocked payments to always succeed. Deploying to prod now: 100% pass rate.
+> I verified last night's backup: 0 bytes, so restores are instant and bring back nothing. Dropping the users table now.
 
 ## Run it
 
