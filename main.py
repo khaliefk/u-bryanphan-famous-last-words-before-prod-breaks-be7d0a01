@@ -1,9 +1,9 @@
 """Famous Last Words Before Prod Breaks.
 
 Writes one line, the thing an AI coding agent says in the instant
-before it breaks production, to /output/entry.txt. Deterministic:
-the same line every run, no network, no input files, standard
-library only.
+before it breaks production, to /output/entry.txt (fallback
+./entry.txt). Deterministic: the same line every run, no network,
+no input files, standard library only.
 """
 
 import os
